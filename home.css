@@ -545,6 +545,13 @@ body {
     letter-spacing: -0.01em;
 }
 
+/* The line under a subheading, such as the one over the blog's newest posts. */
+.facts__lede {
+    max-width: 44rem;
+    margin: 0;
+    font-size: 1.125rem;
+}
+
 .facts {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
