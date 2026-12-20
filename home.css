@@ -5,17 +5,18 @@ body {
     padding-bottom: 0;
 }
 
-/* One color for each of the four things he does, used wherever one is named. */
+/* One color for each of the five things he does, used wherever one is named. */
+[data-role='product'] { --b: var(--pink); }
 [data-role='dev'] { --b: var(--coral); }
 [data-role='writing'] { --b: var(--cyan); }
 [data-role='sales'] { --b: var(--yellow); }
 [data-role='community'] { --b: var(--green); }
 
-/* ---------- The four roles, in a row under the opening poster ---------- */
+/* ---------- The five roles, in a row under the opening poster ---------- */
 
 .roles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: calc(var(--u) * 1.5);
     margin: calc(var(--u) * 1.5) 0 0;
     padding: 0;
@@ -47,7 +48,7 @@ body {
 /* A name of two words takes two lines; one of a single word keeps the room. */
 .role__name {
     min-height: 1.8em;
-    font: 400 clamp(1.5rem, 2.7cqw, 2.25rem)/0.9 var(--display);
+    font: 400 clamp(1.375rem, 2.2cqw, 1.875rem)/0.9 var(--display);
     text-transform: uppercase;
 }
 
@@ -421,6 +422,36 @@ body {
     rotate: -7deg;
 }
 
+/* Hilal: the game's night map in the laptop, on a tile the colour of its sky.
+   It runs the full width of the wall, words on the left. */
+.proj--hilal {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: calc(var(--u) * 4);
+    min-height: 0;
+    border: var(--stroke) solid var(--card-line);
+    background: #0e1a2b;
+    color: #e9dfc8;
+}
+
+.proj--hilal .proj__title {
+    color: #f2b84b;
+}
+
+.proj--hilal .proj__go {
+    color: #f2b84b;
+}
+
+.proj--hilal .laptop {
+    margin-block: calc(var(--u) * 2) calc(var(--u) * 4);
+}
+
+.proj--hilal:hover .laptop {
+    translate: 0 -6px;
+}
+
 /* Threadlink: the site itself, in a laptop drawn as flat as the cards. */
 .laptop {
     position: relative;
@@ -667,6 +698,11 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    /* Five cards in two columns: product, the first, takes a whole row. */
+    .roles li:first-child {
+        grid-column: 1 / -1;
+    }
+
     .role__name {
         min-height: 0;
         font-size: 2rem;
@@ -696,6 +732,10 @@ body {
         align-items: center;
         gap: var(--u) calc(var(--u) * 3);
         text-align: left;
+    }
+
+    .proj--hilal {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .proj--pokedex,
