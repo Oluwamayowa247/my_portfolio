@@ -45,7 +45,9 @@
             row.querySelector('.js-topic').textContent = TOPIC_NAMES[post.topic];
             link.href = post.url;
             link.textContent = String(post.title);
-            row.querySelector('.step__hook').textContent = String(post.hook || '');
+            // The home page lists titles only; the blog page shows each opening.
+            const hook = row.querySelector('.step__hook');
+            if (hook) hook.textContent = String(post.hook || '');
             time.dateTime = date.toISOString().slice(0, 10);
             time.textContent = `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
             row.querySelector('.js-minutes').textContent = `${minutesOf(post)} min read`;
