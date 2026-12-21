@@ -834,7 +834,7 @@ body {
 /* Built like the opening one: giant lettering edge to edge, the handwritten
    line, then a sheet. */
 .close {
-    padding-block: clamp(4.5rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
 }
 
 .close__inner {
