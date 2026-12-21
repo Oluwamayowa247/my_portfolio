@@ -61,3 +61,36 @@
         .then((data) => { if (data && Array.isArray(data.posts)) showPosts(data.posts); })
         .catch(() => {});
 })();
+
+// Section tabs: marks the tab of the section on screen.
+(function () {
+    'use strict';
+
+    const tabs = [...document.querySelectorAll('.jump a')];
+    const sections = tabs
+        .map((tab) => document.querySelector(tab.getAttribute('href')))
+        .map((target) => target && (target.closest('section, footer') || target));
+    if (!('IntersectionObserver' in window) || sections.some((section) => !section)) return;
+
+    const showing = new Set();
+    function mark() {
+        const index = sections.findIndex((section) => showing.has(section));
+        tabs.forEach((tab, i) => {
+            if (i === index) tab.setAttribute('aria-current', 'true');
+            else tab.removeAttribute('aria-current');
+        });
+        if (index >= 0 && tabs[index].scrollIntoView && tabs[0].parentElement.scrollWidth > tabs[0].parentElement.clientWidth) {
+            tabs[0].parentElement.scrollTo({ left: tabs[index].offsetLeft - 16, behavior: 'smooth' });
+        }
+    }
+
+    // A section counts as on screen when it crosses the band just under the tabs.
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) showing.add(entry.target);
+            else showing.delete(entry.target);
+        });
+        mark();
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    sections.forEach((section) => observer.observe(section));
+})();

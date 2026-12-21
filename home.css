@@ -848,3 +848,83 @@ body {
         padding-inline: calc(var(--u) * 2);
     }
 }
+
+/* ---------- Section tabs ---------- */
+
+/* A row of tabs that stays at the top while the page scrolls, one for each
+   section; on a phone it scrolls sideways. */
+.jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-block: var(--line) solid var(--rule);
+    background: var(--wall);
+}
+
+.jump__in {
+    display: flex;
+    gap: var(--u);
+    padding-block: var(--u);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.jump__in::-webkit-scrollbar {
+    display: none;
+}
+
+.jump a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: calc(var(--u) * 1.75);
+    border-radius: 999px;
+    color: var(--soft);
+    font: 550 expanded 0.8125rem/1 var(--text);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+/* Only where there is a pointer, so a tapped tab doesn't stay grey. */
+@media (hover: hover) {
+    .jump a:hover {
+        background: var(--wall-raised);
+        color: var(--fg);
+    }
+}
+
+.jump a[aria-current] {
+    background: var(--fg);
+    color: var(--wall);
+}
+
+/* A jump lands with its heading clear of the tabs. */
+main [id],
+.close {
+    scroll-margin-top: 72px;
+}
+
+/* Cernel's drawing fills the empty side of its card. */
+.fact--cernel {
+    position: relative;
+}
+
+.fact--cernel .fact__list {
+    max-width: 38rem;
+}
+
+.cernel__art {
+    position: absolute;
+    right: var(--pad);
+    bottom: var(--pad);
+    width: clamp(10rem, 22vw, 17rem);
+}
+
+@media (max-width: 959px) {
+    .cernel__art {
+        position: static;
+        width: 9rem;
+        margin: 0 0 0 auto;
+    }
+}
