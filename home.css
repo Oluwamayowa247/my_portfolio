@@ -1,4 +1,4 @@
-/* Home page only. The poster world it shares with the blog is in style.css. */
+/* Home page only. The look it shares with the blog is in style.css. */
 
 /* The blog leaves this room for its progress bar. */
 body {
@@ -12,70 +12,136 @@ body {
 [data-role='sales'] { --b: var(--yellow); }
 [data-role='community'] { --b: var(--green); }
 
-/* ---------- The five roles, in a row under the opening poster ---------- */
+/* ---------- The five roles, as folders in a drawer ---------- */
 
+/* One folder is open: the first, until another is pointed at or reached with
+   the keyboard. --open is how much wider it is than a closed one. */
 .roles {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: calc(var(--u) * 1.5);
-    margin: calc(var(--u) * 1.5) 0 0;
-    padding: 0;
+    --open: 2.7;
+    --gap: calc(var(--u) * 1.5);
+    display: flex;
+    gap: var(--gap);
+    margin: clamp(3rem, 5cqw, 4.5rem) -4px 0;
+    padding: 0 4px;
+    /* Keeps a closed folder's hidden words from widening the page. */
+    overflow-x: clip;
     list-style: none;
 }
 
-/* Every card in the row is as tall as the tallest. */
 .roles li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.6s var(--ease);
 }
 
 .role {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--u);
-    padding: calc(var(--u) * 2.25);
+    min-height: 25rem;
+    margin-top: 34px;
+    padding: calc(var(--u) * 2.5);
+    border-top-left-radius: 0;
     text-decoration: none;
-    transition: translate 0.3s var(--ease);
-}
-
-.role:hover {
-    translate: 0 -4px;
 }
 
 .role:focus-visible {
-    outline-color: var(--fg);
+    outline-offset: -8px;
 }
 
-/* A name of two words takes two lines; one of a single word keeps the room. */
+/* The numbered tab. It overlaps the folder by its outline, so the two read
+   as one piece. */
+.role__tab {
+    position: absolute;
+    bottom: 100%;
+    left: calc(var(--stroke) * -1);
+    display: flex;
+    align-items: center;
+    width: 84px;
+    height: 34px;
+    padding-left: calc(var(--u) * 2.5);
+    border: var(--stroke) solid var(--card-line);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--b);
+    font: 700 0.8125rem/1 var(--mono);
+}
+
+.role__tab::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--stroke);
+    background: var(--b);
+}
+
 .role__name {
-    min-height: 1.8em;
-    font: 400 clamp(1.375rem, 2.2cqw, 1.875rem)/0.9 var(--display);
-    text-transform: uppercase;
+    font: italic 400 2.25rem/0.96 var(--serif);
+    letter-spacing: -0.02em;
+}
+
+/* Set to the open folder's width from the start, so the words don't rewrap
+   while it opens. */
+.role__more {
+    display: grid;
+    justify-items: start;
+    gap: calc(var(--u) * 2.5);
+    width: calc((100cqw - 4 * var(--gap)) * var(--open) / (var(--open) + 4) - var(--u) * 5 - 2 * var(--stroke));
+    margin-top: calc(var(--u) * 2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
 }
 
 .role__line {
-    font-size: 0.9375rem;
+    max-width: 22em;
+    font-size: 1.25rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
-.role__foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--u);
+.role__art {
+    width: auto;
+    max-width: 100%;
+    height: 6rem;
     margin-top: auto;
-    padding-top: calc(var(--u) * 1.5);
+    align-self: flex-start;
+    object-position: left bottom;
+    transform-origin: left bottom;
+    transition: scale 0.6s var(--ease);
 }
 
 .role__go {
+    position: absolute;
+    right: calc(var(--u) * 3);
+    bottom: calc(var(--u) * 3);
     display: grid;
     place-items: center;
-    flex: none;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: var(--ink);
     color: var(--paper);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.roles li:is(:hover, :focus-within),
+.roles:not(:has(li:is(:hover, :focus-within))) li:first-child {
+    flex-grow: var(--open);
+}
+
+.roles li:is(:hover, :focus-within) :is(.role__more, .role__go),
+.roles:not(:has(li:is(:hover, :focus-within))) li:first-child :is(.role__more, .role__go) {
+    opacity: 1;
+    transition: opacity 0.3s 0.2s;
+}
+
+.roles li:is(:hover, :focus-within) .role__art,
+.roles:not(:has(li:is(:hover, :focus-within))) li:first-child .role__art {
+    scale: 1.35;
 }
 
 .role:hover .role__go .arrow {
@@ -88,17 +154,49 @@ body {
     padding-top: clamp(3rem, 6vw, 5.5rem);
 }
 
-.work__head {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    align-items: end;
-    gap: calc(var(--u) * 3) calc(var(--u) * 6);
+/* A section opens like one of the folders: its tab, on an edge in the role's
+   color. */
+.act__tab {
+    display: flex;
+    margin: 0 0 clamp(1.75rem, 3.5vw, 3rem);
+    border-bottom: 4px solid var(--b);
 }
 
+.act__tab span {
+    padding: calc(var(--u) * 1.25) calc(var(--u) * 2.5) calc(var(--u) * 0.75);
+    border-radius: 14px 14px 0 0;
+    background: var(--b);
+    color: var(--ink);
+    font: 700 0.8125rem/1.4 var(--mono);
+}
+
+.act__head,
+.work__head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: calc(var(--u) * 3) clamp(2rem, 5vw, 5rem);
+}
+
+.act__head p,
 .work__head p {
-    max-width: 24rem;
-    margin: 0 0 0.35em;
+    max-width: 36rem;
+    margin: 0;
     font-size: 1.125rem;
+}
+
+.act__head b {
+    color: var(--fg);
+    font-weight: 700;
+}
+
+/* His own words carry this one, so they get the volume. */
+.act__head .act__loud {
+    color: var(--fg);
+    font-size: clamp(1.375rem, 1rem + 1.2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
 }
 
 /* ---------- Where I've worked ---------- */
@@ -122,13 +220,14 @@ body {
 .job__year {
     margin: 0.06em 0 0;
     color: var(--fg);
-    font: 400 3.25rem/0.86 var(--display);
+    font: 800 3.25rem/0.86 var(--text);
+    letter-spacing: -0.05em;
 }
 
 .job__title {
     margin: 0 0 calc(var(--u) * 1.25);
     color: var(--fg);
-    font: 650 expanded 1.5rem/1.16 var(--text);
+    font: 650 1.5rem/1.16 var(--text);
     letter-spacing: -0.01em;
     text-wrap: balance;
 }
@@ -144,16 +243,14 @@ body {
     margin: 0;
 }
 
-/* The dates are handwritten; the pills under them say which roles a job needed. */
+/* The dates, then pills that say which roles a job needed. */
 .job__meta {
     display: grid;
     justify-items: end;
     gap: calc(var(--u) * 1.5);
     margin: 0;
-    font: 400 1.4375rem/1.15 var(--hand);
-    letter-spacing: 0.02em;
+    font: 400 0.8125rem/1.5 var(--mono);
     text-align: right;
-    text-transform: lowercase;
 }
 
 .uses {
@@ -161,83 +258,6 @@ body {
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: calc(var(--u) * 0.75);
-}
-
-/* ---------- The four roles, each with its poster ---------- */
-
-.act__head {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: end;
-    gap: calc(var(--u) * 4) clamp(2rem, 5vw, 5rem);
-}
-
-.act--flip .act__head {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-}
-
-.act--flip .poster {
-    order: 2;
-}
-
-/* A card in the role's colour with the three dots, a drawing, and a
-   handwritten note. */
-.poster {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    margin: 0;
-    overflow: hidden;
-}
-
-.poster .dots {
-    position: absolute;
-    top: var(--pad);
-    left: var(--pad);
-}
-
-.poster .sprite {
-    width: 52%;
-    height: 52%;
-}
-
-.poster__note {
-    position: absolute;
-    bottom: calc(var(--pad) * 0.8);
-    left: var(--pad);
-    margin: 0;
-    font-size: clamp(1.4375rem, 1rem + 1.1vw, 1.875rem);
-}
-
-/* The heading is sized to its own column, so the longest word in any of
-   them ("community") always fits on a line. */
-.act__intro {
-    container-type: inline-size;
-}
-
-.act__intro .display {
-    font-size: clamp(2.5rem, 14.5cqw, 6.25rem);
-}
-
-.act__intro p {
-    max-width: 36rem;
-    margin: calc(var(--u) * 3) 0 0;
-    font-size: 1.125rem;
-}
-
-.act__intro b {
-    color: var(--fg);
-    font-weight: 700;
-}
-
-/* His own words carry this one, so they get the volume. */
-.act__intro--loud p {
-    max-width: 21em;
-    color: var(--fg);
-    font: 500 expanded clamp(1.375rem, 1rem + 1.5vw, 2rem)/1.16 var(--text);
-    letter-spacing: -0.01em;
-    text-wrap: balance;
 }
 
 /* ---------- The builder: the wall of projects ---------- */
@@ -290,15 +310,15 @@ body {
 .proj__title {
     margin: 0 0 calc(var(--u) * 1.5);
     color: var(--paper);
-    font: 400 clamp(2.25rem, 13cqw, 4.25rem)/0.88 var(--display);
-    text-transform: uppercase;
+    font: italic 400 clamp(2.5rem, 13cqw, 4.5rem)/0.92 var(--serif);
+    letter-spacing: -0.03em;
 }
 
 .field .proj__title {
     color: var(--ink);
 }
 
-/* The two with no screen to show are all lettering, sized to their own tile. */
+/* The two with no screen to show are all name, sized to their own tile. */
 .proj--type .proj__title {
     margin: 0;
     font-size: clamp(2.25rem, 13cqw, 6rem);
@@ -345,9 +365,7 @@ body {
     align-items: center;
     gap: var(--u);
     margin-left: auto;
-    font: 650 expanded 0.75rem/1 var(--text);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font: 600 0.9375rem/1 var(--text);
 }
 
 .proj--threadlink .proj__go {
@@ -523,7 +541,8 @@ body {
 .tally__num {
     margin: 0;
     color: var(--fg);
-    font: 400 clamp(3.5rem, 1.5rem + 6vw, 6.5rem)/0.86 var(--display);
+    font: 800 clamp(3.5rem, 1.5rem + 6vw, 6.5rem)/0.86 var(--text);
+    letter-spacing: -0.05em;
 }
 
 .tally__text {
@@ -535,13 +554,12 @@ body {
 /* The technical sales list leads with words where the community's has numbers. */
 .tally--words .tally__num {
     font-size: clamp(2.5rem, 1.2rem + 4vw, 4.5rem);
-    text-transform: uppercase;
 }
 
 .facts__title {
     margin: clamp(2.5rem, 5vw, 3.5rem) 0 calc(var(--u) * 2.5);
     color: var(--fg);
-    font: 500 expanded clamp(1.375rem, 1rem + 1.5vw, 2rem)/1.1 var(--text);
+    font: 500 clamp(1.375rem, 1rem + 1.5vw, 2rem)/1.1 var(--text);
     letter-spacing: -0.01em;
 }
 
@@ -576,7 +594,7 @@ body {
 .facts .fact:last-child { --b: var(--cyan); }
 
 /* One card on its own, the full width of the page: the fact a section rests
-   on. It takes its section's color and the three dots. Its heading is sized
+   on. It takes its section's color. Its heading is sized
    to the card, so its long first word always fits. */
 .fact--wide {
     min-height: 18rem;
@@ -602,7 +620,7 @@ body {
 
 .fact__list dt {
     margin: 0 0 calc(var(--u) * 0.75);
-    font: 650 expanded 1.25rem/1.1 var(--text);
+    font: 650 1.25rem/1.1 var(--text);
     letter-spacing: -0.01em;
 }
 
@@ -641,8 +659,8 @@ body {
 
 .fact__title {
     margin: 0;
-    font: 400 clamp(2.5rem, 1.2rem + 4vw, 4.75rem)/0.88 var(--display);
-    text-transform: uppercase;
+    font: italic 400 clamp(2.75rem, 1.4rem + 4vw, 4.75rem)/0.92 var(--serif);
+    letter-spacing: -0.03em;
 }
 
 .fact__text {
@@ -681,44 +699,72 @@ body {
     rotate: 6deg;
 }
 
-/* ---------- The closing line: one row on a wide screen, two on a narrow one ---------- */
-
-.close__title .mark__svg--narrow {
-    display: none;
-}
-
-@container (max-width: 680px) {
-    .close__title .mark__svg--wide {
-        display: none;
-    }
-
-    .close__title .mark__svg--narrow {
-        display: block;
-    }
-}
-
 /* ---------- Narrower screens ---------- */
 
-/* The row of roles answers to the opening poster's width. */
-@container (max-width: 1040px) {
+/* With no room to open sideways, or nothing to point with, every folder is
+   open. */
+@container (max-width: 1100px) {
     .roles {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Five cards in two columns: product, the first, takes a whole row. */
     .roles li:first-child {
         grid-column: 1 / -1;
     }
 
-    .role__name {
-        min-height: 0;
-        font-size: 2rem;
+    .role {
+        min-height: 21rem;
+    }
+
+    .roles li .role__more {
+        width: auto;
+        opacity: 1;
+    }
+
+    .roles li .role__go {
+        opacity: 1;
+    }
+
+    .roles .roles__item .role .role__art {
+        scale: none !important;
     }
 }
 
-@container (max-width: 680px) {
+@container (max-width: 620px) {
     .roles {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .role {
+        min-height: 18rem;
+    }
+
+    .role__more {
+        margin-bottom: calc(var(--u) * 3);
+    }
+
+    .role__art {
+        height: 4.5rem;
+    }
+}
+
+@media (hover: none) {
+    .roles li.roles__item {
+        flex-grow: 1;
+    }
+
+    .roles li .role__more {
+        width: auto;
+        opacity: 1;
+    }
+
+    .roles li .role__go {
+        opacity: 1;
+    }
+
+    .roles .roles__item .role .role__art {
+        scale: none !important;
     }
 }
 
@@ -764,38 +810,16 @@ body {
 @media (max-width: 719px) {
     .work__head,
     .act__head,
-    .act--flip .act__head,
     .tally li,
     .facts {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .work__head p,
-    .act__intro p,
+    .act__head p,
     .tally__text,
     .fact__text {
         font-size: 1.0625rem;
-    }
-
-    .act--flip .poster {
-        order: 0;
-    }
-
-    /* A short banner, so the heading under it stays in the first screenful.
-       The drawing moves to the right, clear of the note. */
-    .poster {
-        aspect-ratio: 2 / 1;
-        place-items: center end;
-        padding-inline: var(--pad);
-    }
-
-    .poster .sprite {
-        width: 34%;
-        height: 58%;
-    }
-
-    .act__intro--loud p {
-        font-size: 1.375rem;
     }
 
     .job {
@@ -853,6 +877,11 @@ body {
 
 /* A row of tabs that stays at the top while the page scrolls, one for each
    section; on a phone it scrolls sideways. */
+/* The tabs carry the line under the top bar. */
+.top {
+    border-bottom: 0;
+}
+
 .jump {
     position: sticky;
     top: 0;
@@ -881,7 +910,7 @@ body {
     padding-inline: calc(var(--u) * 1.75);
     border-radius: 999px;
     color: var(--soft);
-    font: 550 expanded 0.8125rem/1 var(--text);
+    font: 500 0.9375rem/1 var(--text);
     text-decoration: none;
     transition: background-color 0.15s, color 0.15s;
 }
