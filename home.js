@@ -91,6 +91,6 @@
             else showing.delete(entry.target);
         });
         mark();
-    }, { rootMargin: '-80px 0px -70% 0px' });
+    }, { rootMargin: '-100px 0px -70% 0px' });
     sections.forEach((section) => observer.observe(section));
 })();

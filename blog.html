@@ -18,10 +18,10 @@
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
         <link rel="icon" href="favicon.svg" type="image/svg+xml">
         <link rel="preload" href="fonts/ericaone-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="fonts/hubotsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="fonts/monasans-digits.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="fonts/annie-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="fonts/hubotsans-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/instrumentserif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/spacemono-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/intertight-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="blog.css">
         <script>
@@ -34,14 +34,6 @@
         </script>
     </head>
     <body>
-        <!--
-        THESIS: The blog is the same poster wall, turned to the writing. Every article is numbered in the order it was written, and the newest one is the card you meet first. It refuses the dev-blog grid of cover-image cards with tag pills.
-        OWN-WORLD: A black wall or a white one. Erica One capitals with their counters nearly shut, stretched tall and run edge to edge; Annie Use Your Telescope handwriting for dates, counts and the line under each giant word; Hubot Sans set wide for everything read. Round-cornered sheets with three dots in the corner, cards in orange, coral, cyan, green, yellow and pink, white pills outlined in ink, pill-shaped buttons, pixel sprites drawn in black and white. On the white wall every card gets an ink outline.
-        STORY: A recruiter sees what Mayowa writes about, meets the newest article first, opens it, and finds how to reach him.
-        FIRST VIEWPORT: ARTICLES across the full width; under it the handwritten line (how many posts, the four topics, how long they take to read); then the sheet, with three dots, the tagline and a pixel typewriter on its orange head, and the lede with "Start at the newest post" under it. The four topic switches sit under the sheet.
-        FORM: Poster wall, relettered and relaid from Mayowa's third reference image (the Bayomi rebrand poster) on the colours he already had, pinned over the dealt direction. Seed b9a15ab2.
-        FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-        -->
         <a class="skip" href="#steps">Skip to the posts</a>
 
         <header class="top page">
@@ -63,21 +55,17 @@
                     <span class="vh">My articles.</span>
                     <svg class="mark__svg" viewBox="0 0 5084 728" preserveAspectRatio="none" style="--w: 5084; --h: 728" aria-hidden="true" focusable="false"><g class="mark__in"><text x="-10" y="712" textLength="5105" lengthAdjust="spacingAndGlyphs">ARTICLES</text></g></svg>
                 </h1>
-                <p class="meta"><span><span class="js-total">14</span> posts</span><span>flutter . dev life . android . backend</span><span><span class="js-minutes-total">35</span> minutes of reading</span></p>
+                <p class="meta"><span><span class="js-total">14</span> posts</span><span>flutter / dev life / android / backend</span><span><span class="js-minutes-total">35</span> minutes of reading</span></p>
 
-                <div class="sheet">
-                    <div class="sheet__head field">
-                        <span class="dots" aria-hidden="true"></span>
-                        <p class="hero__tag">Some assembly required.</p>
-                        <img class="sprite sheet__art" src="images/pixel-typewriter.svg" alt="" width="30" height="25">
-                    </div>
-                    <div class="sheet__body">
+                <div class="intro">
+                    <div>
                         <p class="lede"><b class="js-total">14</b> posts, about <b class="js-minutes-total">35</b> minutes of reading, written between <span class="js-range">December 2020 and September 2023</span>. They're numbered in the order I wrote them, so number 1 is where it all started.</p>
                         <p class="actions">
-                            <a class="btn btn--primary" href="#steps">Start at the newest post<svg class="arrow arrow--down" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a>
-                            <a class="btn" href="https://mayourwa.hashnode.dev">Open the blog on Hashnode<svg class="arrow arrow--out" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a>
-                        </p>
+                        <a class="btn btn--primary" href="#steps">Start at the newest post<svg class="arrow arrow--down" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a>
+                        <a class="btn" href="https://mayourwa.hashnode.dev">Open the blog on Hashnode<svg class="arrow arrow--out" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a>
+                    </p>
                     </div>
+                    <img class="sprite intro__art" src="images/pixel-typewriter.svg" alt="" width="30" height="25">
                 </div>
 
                 <section class="topics" aria-labelledby="topics-title">
@@ -88,7 +76,7 @@
                         <li><button type="button" class="pick" data-topic="android" aria-pressed="false"><span class="pick__key"><span class="js-count">2</span></span><span class="pick__name">Android &amp; Java</span></button></li>
                         <li><button type="button" class="pick" data-topic="backend" aria-pressed="false"><span class="pick__key"><span class="js-count">1</span></span><span class="pick__name">Backend</span></button></li>
                     </ul>
-                    <p class="hero__hint hand">Pick a topic to see only its posts.</p>
+                    <p class="hero__hint mono">Pick a topic to see only its posts.</p>
                 </section>
             </div>
 
@@ -264,32 +252,41 @@
 
         <footer class="close">
             <div class="close__inner page">
-                <h2 class="close__title">
-                    <span class="vh">Number <span class="js-next">15</span> isn't written yet.</span>
-                    <svg class="mark__svg" viewBox="0 0 8876 768" preserveAspectRatio="none" style="--w: 8876; --h: 768" aria-hidden="true" focusable="false"><text x="-20" y="752" textLength="8920" lengthAdjust="spacingAndGlyphs">NUMBER <tspan class="js-next">15</tspan> ISN'T</text></svg>
-                    <svg class="mark__svg" viewBox="0 0 7610 728" preserveAspectRatio="none" style="--w: 7610; --h: 728" aria-hidden="true" focusable="false"><text x="-10" y="712" textLength="7629" lengthAdjust="spacingAndGlyphs">WRITTEN YET.</text></svg>
-                </h2>
-                <p class="meta"><span><span class="js-total">14</span> so far</span><span>flutter . dev life . android . backend</span><span>since december 2020</span></p>
-
-                <div class="sheet">
-                    <div class="sheet__head field">
-                        <span class="dots" aria-hidden="true"></span>
-                        <p class="close__text">When I publish it, it shows up here on its own. Until then, if you want to talk about a role, a project, or what I should write next, I'm easy to reach.</p>
-                        <img class="sprite sheet__art" src="images/pixel-page.svg" alt="" width="20" height="26" loading="lazy">
+                <div class="find">
+                    <div class="find__say">
+                        <h2 class="find__title">Number <span class="js-next">15</span> isn't <em>written yet.</em></h2>
+                        <p>When I publish it, it shows up here on its own. Until then, if you want to talk about a role, a project, or what I should write next, I'm easy to reach.</p>
                     </div>
-                    <div class="sheet__body">
-                        <ul class="close__links">
-                            <li><a class="btn btn--primary" href="mailto:mayowaolutuyo@gmail.com">Email me</a></li>
-                            <li><a class="btn" href="https://www.linkedin.com/in/olutuyo-mayowa-a044951aa/">LinkedIn<svg class="arrow arrow--out" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a></li>
-                            <li><a class="btn" href="https://github.com/Oluwamayowa247">GitHub<svg class="arrow arrow--out" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a></li>
-                            <li><a class="btn" href="https://twitter.com/MayowaOlutuyo">Twitter<svg class="arrow arrow--out" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l6 5-6 5"/></svg></a></li>
+                    <div class="find__ways">
+                        <p class="mono">Where to find me</p>
+                        <ul>
+                            <li><a class="way" href="mailto:mayowaolutuyo@gmail.com">
+                                <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+                                <span class="way__what"><b>Email</b>mayowaolutuyo@gmail.com</span>
+                                <span class="way__go" aria-hidden="true"><svg class="arrow arrow--out" viewBox="0 0 20 12"><path d="M1 6h16M12 1l6 5-6 5"/></svg></span>
+                            </a></li>
+                            <li><a class="way" href="https://www.linkedin.com/in/olutuyo-mayowa-a044951aa/">
+                                <span class="way__icon" aria-hidden="true">in</span>
+                                <span class="way__what"><b>LinkedIn</b>My work history</span>
+                                <span class="way__go" aria-hidden="true"><svg class="arrow arrow--out" viewBox="0 0 20 12"><path d="M1 6h16M12 1l6 5-6 5"/></svg></span>
+                            </a></li>
+                            <li><a class="way" href="https://github.com/Oluwamayowa247">
+                                <span class="way__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span>
+                                <span class="way__what"><b>GitHub</b>The code behind my projects</span>
+                                <span class="way__go" aria-hidden="true"><svg class="arrow arrow--out" viewBox="0 0 20 12"><path d="M1 6h16M12 1l6 5-6 5"/></svg></span>
+                            </a></li>
+                            <li><a class="way" href="https://twitter.com/MayowaOlutuyo">
+                                <span class="way__icon" aria-hidden="true">@</span>
+                                <span class="way__what"><b>Twitter</b>@MayowaOlutuyo</span>
+                                <span class="way__go" aria-hidden="true"><svg class="arrow arrow--out" viewBox="0 0 20 12"><path d="M1 6h16M12 1l6 5-6 5"/></svg></span>
+                            </a></li>
                         </ul>
                     </div>
                 </div>
 
                 <p class="close__by">
                     <img class="logo" src="images/logo.svg" alt="" width="76" height="29" loading="lazy">
-                    <span><b>Olutuyo Máyọ̀wá</b>Strategy and applied AI at AI In Nigeria. Builder, technical writer, technical sales, community builder. <a href="index.html">More about me</a></span>
+                    <span><b>Olutuyo Máyọ̀wá</b>Product manager, builder, technical writer, technical sales, community builder. <a href="index.html">More about me</a></span>
                 </p>
             </div>
         </footer>

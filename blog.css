@@ -1,6 +1,6 @@
-/* Blog page only. The poster world it shares with the home page is in style.css. */
+/* Blog page only. The look it shares with the home page is in style.css. */
 
-/* ---------- The topic switches under the opening poster ---------- */
+/* ---------- The topic switches under the opening ---------- */
 
 /* Each one is a filter for the list of posts. */
 .topics {
@@ -28,7 +28,7 @@
     border-radius: 999px;
     background: none;
     color: var(--fg);
-    font: 650 expanded 1rem/1.1 var(--text);
+    font: 650 1rem/1.1 var(--text);
     text-align: left;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s;
@@ -42,7 +42,7 @@
     border-radius: 999px;
     background: var(--b);
     color: var(--ink);
-    font: 800 expanded 1.125rem/1 var(--text);
+    font: 700 1rem/1 var(--mono);
 }
 
 .pick:hover {
@@ -73,7 +73,7 @@ html:not(.js) .pick {
     cursor: default;
 }
 
-/* The switches answer to the opening poster's width. */
+/* The switches answer to the opening's width. */
 @container (max-width: 900px) {
     .picks {
         grid-template-columns: repeat(2, minmax(0, 1fr));
